@@ -15,5 +15,4 @@ stages:
         steps:
           - checkout: self
           - powershell: |
-              Set-PowerCLIConfiguration -InvalidCertificateAction Prompt -Confirm:$false
-              oc apply -f argo-application.yaml
+              c:\oc apply -f argo-application.yaml
