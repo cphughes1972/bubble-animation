@@ -14,7 +14,6 @@ stages:
         displayName: deploy namespace
         steps:
           - powershell: |
-              Set-PowerCLIConfiguration -InvalidCertificateAction Prompt -Confirm:$false
               d$=date
               echo d$
 
