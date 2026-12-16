@@ -1,19 +1,21 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
-
-trigger:
-- main
-
-pool:
-  vmImage: ubuntu-latest
-
-steps:
-- script: echo Hello, world!
-  displayName: 'Run a one-line script'
-
-- script: |
-    echo Add other tasks to build, test, and deploy your project.
-    echo See https://aka.ms/yaml
-  displayName: 'Run a multi-line script'
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: bubble-animation-app
+  namespace: openshift-gitops
+spec:
+  destination:
+    namespace: bubble-animation
+    server: https://kubernetes.default.svc 
+  project: default 
+  source: 
+    path: bubble-animation/application-mainfest
+    repoURL: https://github.com/cphughes1972/bubble-animation.git
+    targetRevision: main
+  syncPolicy: 
+    automated:
+      prune: true
+      selfHeal: false
+    syncOptions:
+    - CreateNamespace=true
+    
