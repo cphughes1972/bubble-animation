@@ -11,5 +11,5 @@ steps:
   inputs:
     openshiftservice: 'openshift'
     version: '4.1'
-    cmd: 'oc apply -f argo-application.yaml'
+    cmd: 'oc apply -f argo-application.yaml --insecure-skip-tls-verify'
     uselocal0c: true
