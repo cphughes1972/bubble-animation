@@ -11,5 +11,5 @@ steps:
   inputs:
     openshiftservice: 'openshift'
     version: '4.1'
-    cmd: 'oc apply -f c:\agent\_work\1\s\argo-application.yaml'
+    cmd: 'oc set env pods -n bubble-animation bubble-animation-dd766db5b-65vmj COLOR="green"'
     uselocal0c: true
