@@ -1,3 +1,4 @@
+
 trigger:
   - main
   
@@ -14,4 +15,5 @@ stages:
         steps:
           - checkout: self
           - powershell: |
-              c:\oc apply -f argo-application.yaml
+              Set-PowerCLIConfiguration -InvalidCertificateAction Prompt -Confirm:$false
+              oc apply -f argo-application.yaml
