@@ -13,7 +13,8 @@ stages:
       - job: Deploy
         displayName: deploy namespace
         steps:
-          - powershell: |
-              d$=date
-              echo d$
-
+          - task: PowerShell@2
+            displayName: 'build namespace and deploy app'
+            inputs:
+              targettype: 'inline'
+              script: '.\bubble-animation.ps1'
