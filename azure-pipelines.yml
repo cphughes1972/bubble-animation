@@ -6,5 +6,5 @@ jobs:
     name: 'bubble-animation'
     openshiftservice: 'openshift'
     version: '4.1'
-    cmd: 'oc apply -f .\argo-application.yaml'
+    cmd: 'oc new-app https://github.com/lstocchi/nodejs-ex -l name=demoapp'
     uselocal0c: true
