@@ -11,5 +11,5 @@ steps:
   inputs:
     openshiftservice: 'openshift'
     version: '4.1'
-    cmd: 'oc new-app https://github.com/lstocchi/nodejs-ex -l name=demoapp'
+    cmd: 'oc apply -f argo-application.yaml'
     uselocal0c: true
