@@ -1,0 +1,15 @@
+trigger:
+- main
+
+pool:
+    name: 'bubble-animation'
+
+steps:
+- checkout: self
+
+- task: oc-cmd@3
+  inputs:
+    openshiftservice: 'openshift'
+    version: '4.1'
+    cmd: 'oc apply -f c:\agent\_work\1\s\argo-application.yaml'
+    uselocal0c: true
