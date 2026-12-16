@@ -1,10 +1,9 @@
 jobs:
 - job: oc
   displayName: oc
+
   pool:
     name: 'bubble-animation'
-- task: oc-cmd@2
-  inputs:
     openshiftservice: 'openshift'
     version: '4.1'
     cmd: 'oc apply -f argo-application.yaml'
