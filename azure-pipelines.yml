@@ -5,10 +5,8 @@ pool:
   name: 'bubble-animation'
 stages:
 
-
-
   - stage: deploynamespace
-    trigger: manual
+    trigger: automatic
     displayName: deploynamespace
     jobs:
       - job: Deploy
@@ -18,4 +16,3 @@ stages:
           - powershell: |
               Set-PowerCLIConfiguration -InvalidCertificateAction Prompt -Confirm:$false
               oc apply -f argo-application.yaml
-              
