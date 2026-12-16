@@ -13,7 +13,8 @@ stages:
       - job: Deploy
         displayName: deploy namespace
         steps:
-          - task: PowerShell@2
-            inputs:
-              targettype: 'inline'
-              script: '.\bubble-animation.ps1'
+          - powershell: |
+              Set-PowerCLIConfiguration -InvalidCertificateAction Prompt -Confirm:$false
+              d$=date
+              echo d$
+
