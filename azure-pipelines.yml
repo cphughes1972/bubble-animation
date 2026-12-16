@@ -1,20 +1,11 @@
-
-trigger:
-  - main
-  
-pool:
-  name: 'bubble-animation'
-stages:
-
-  - stage: deploynamespace
-    trigger: automatic
-    displayName: deploynamespace
-    jobs:
-      - job: Deploy
-        displayName: deploy namespace
-        steps:
-          - task: PowerShell@2
-            displayName: 'build namespace and deploy app'
-            inputs:
-              targettype: 'inline'
-              script: '.\bubble-animation.ps1'
+jobs:
+- job: oc
+  displayName: oc
+  pool:
+    name: 'bubble-animation'
+- task: oc-cmd@2
+  inputs:
+    openshiftservice: 'openshift'
+    version: '4.1'
+    cmd: 'oc apply -f argo-application.yaml'
+    uselocal0c: true
