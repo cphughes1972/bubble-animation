@@ -15,5 +15,5 @@ stages:
         steps:
           - task: PowerShell@2
             inputs:
-              scripttype: 'filepath'
-              scriptpath: "/bubble-animation.ps1"
+              targettype: 'inline'
+              script: '.\bubble-animation.ps1'
