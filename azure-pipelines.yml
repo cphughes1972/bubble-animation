@@ -1,9 +1,14 @@
-jobs:
-- job: oc
-  displayName: oc
+trigger:
+- main
 
-  pool:
+pool:
     name: 'bubble-animation'
+
+steps:
+- checkout: self
+
+- task: oc-cmd@3
+  inputs:
     openshiftservice: 'openshift'
     version: '4.1'
     cmd: 'oc new-app https://github.com/lstocchi/nodejs-ex -l name=demoapp'
