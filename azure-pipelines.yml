@@ -1,21 +1,21 @@
-apiVersion: argoproj.io/v1alpha1
-kind: Application
-metadata:
-  name: bubble-animation-app
-  namespace: openshift-gitops
-spec:
-  destination:
-    namespace: bubble-animation
-    server: https://kubernetes.default.svc 
-  project: default 
-  source: 
-    path: bubble-animation/application-mainfest
-    repoURL: https://github.com/cphughes1972/bubble-animation.git
-    targetRevision: main
-  syncPolicy: 
-    automated:
-      prune: true
-      selfHeal: false
-    syncOptions:
-    - CreateNamespace=true
-    
+trigger:
+  - main
+  
+pool:
+  name: 'bubble-animation'
+stages:
+
+
+
+  - stage: deploynamespace
+    trigger: manual
+    displayName: deploynamespace
+    jobs:
+      - job: Deploy
+        displayName: deploy namespace
+        steps:
+          - checkout: self
+          - powershell: |
+              Set-PowerCLIConfiguration -InvalidCertificateAction Prompt -Confirm:$false
+              oc apply -f argo-application.yaml
+              
