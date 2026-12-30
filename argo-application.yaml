@@ -9,7 +9,7 @@ spec:
     server: https://kubernetes.default.svc 
   project: default 
   source: 
-    path: bubble-animation/application-manifests
+    path: bubble-animation/application-manifest
     repoURL: https://github.com/cphughes1972
     targetRevision: main
   syncPolicy: 
