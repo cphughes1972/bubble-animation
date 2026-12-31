@@ -2,8 +2,7 @@ trigger:
 - main
 
 pool:
-    name: 'bubble-animation'
-    
+    name: 'bubble-animation'    
     
 steps:
 - checkout: self
