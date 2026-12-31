@@ -4,6 +4,7 @@ trigger:
 pool:
     name: 'bubble-animation'
     
+    
 steps:
 - checkout: self
 
